@@ -8,8 +8,8 @@ export default function Footer() {
           <div>
             <img
               src={BIONN_ASSETS.logoWhite}
-              alt="Bionn Logo"
-              style={{ height: '38px', width: 'auto', marginBottom: '1rem' }}
+              alt="Bionn - Deepmouli Innovations"
+              style={{ height: '48px', width: 'auto', marginBottom: '1rem' }}
             />
             <p style={{ lineHeight: 1.65, color: '#CBD5E1', marginBottom: '1rem' }}>
               To democratize healthcare by making advanced, contactless health monitoring accessible

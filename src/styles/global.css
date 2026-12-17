@@ -63,10 +63,7 @@ section[id], div[id] { scroll-margin-top: 82px; }
   height: 78px; max-width: 1360px; margin: 0 auto; padding: 0 1.75rem; gap: 1rem;
 }
 .brand-link { display: inline-flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
-.brand-link img { height: 34px; width: auto; object-fit: contain; }
-.brand-divider { width: 1px; height: 28px; background: var(--border-subtle); }
-.brand-sub { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.11em; color: var(--bionn-accent); display: block; line-height: 1.2; }
-.brand-name { font-family: var(--font-display); font-size: 0.94rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+.brand-link img { height: 44px; width: auto; object-fit: contain; }
 
 .nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
 .nav-item { position: relative; display: flex; align-items: center; }

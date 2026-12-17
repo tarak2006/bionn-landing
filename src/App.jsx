@@ -224,7 +224,7 @@ export default function App() {
                     href={BIONN_CONTACT.caareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: 'var(--ags-emerald)', fontWeight: 700 }}
+                    style={{ color: 'var(--bionn-mint)', fontWeight: 700 }}
                   >
                     Caare Healthtech
                   </a>
@@ -235,8 +235,8 @@ export default function App() {
                   {ABOUT_HERITAGE.map((item) => (
                     <div className="callout-box" key={item.title}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-                        <CheckCircle2 size={18} color="#2B65BF" style={{ flexShrink: 0 }} />
-                        <strong style={{ color: 'var(--ags-navy-dark)', fontSize: '1rem' }}>
+                        <CheckCircle2 size={18} color="#00F19F" style={{ flexShrink: 0 }} />
+                        <strong style={{ color: 'var(--text-primary)', fontSize: '1rem' }}>
                           {item.title}
                         </strong>
                       </div>
@@ -302,7 +302,7 @@ export default function App() {
                         <li key={bullet}>
                           <CheckCircle2
                             size={16}
-                            color={panel.accentClass ? '#002677' : '#2B65BF'}
+                            color={panel.accentClass ? '#67B8FF' : '#00F19F'}
                             style={{ flexShrink: 0, marginTop: '3px' }}
                           />
                           <span>{bullet}</span>
@@ -510,7 +510,7 @@ export default function App() {
                     us directly via phone or email.
                   </p>
                   <div className="callout-box" style={{ marginBottom: '1.5rem' }}>
-                    <strong style={{ display: 'block', color: 'var(--ags-navy-dark)', marginBottom: '0.25rem' }}>
+                    <strong style={{ display: 'block', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
                       {BIONN_CONTACT.company}
                     </strong>
                     <span style={{ fontSize: '0.9rem', color: 'var(--text-body)' }}>
@@ -552,7 +552,7 @@ export default function App() {
                     />
                     <div className="form-group">
                       <label className="form-label" htmlFor="contact-name">
-                        Name <span style={{ color: '#DC2626' }}>*</span>
+                        Name <span style={{ color: '#F87171' }}>*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -566,7 +566,7 @@ export default function App() {
                     </div>
                     <div className="form-group">
                       <label className="form-label" htmlFor="contact-email">
-                        Email <span style={{ color: '#DC2626' }}>*</span>
+                        Email <span style={{ color: '#F87171' }}>*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -580,7 +580,7 @@ export default function App() {
                     </div>
                     <div className="form-group">
                       <label className="form-label" htmlFor="contact-message">
-                        Message <span style={{ color: '#DC2626' }}>*</span>
+                        Message <span style={{ color: '#F87171' }}>*</span>
                       </label>
                       <textarea
                         id="contact-message"
@@ -613,8 +613,9 @@ export default function App() {
                           marginTop: '1rem',
                           padding: '0.85rem 1rem',
                           borderRadius: '8px',
-                          background: 'var(--ags-emerald-soft)',
-                          color: 'var(--ags-navy-dark)',
+                          background: 'var(--bionn-mint-soft)',
+                          border: '1px solid var(--border-mint)',
+                          color: '#00F19F',
                           fontSize: '0.86rem',
                           fontWeight: 600,
                         }}
@@ -629,9 +630,9 @@ export default function App() {
                           marginTop: '1rem',
                           padding: '0.85rem 1rem',
                           borderRadius: '8px',
-                          background: '#FEF2F2',
-                          border: '1px solid #FECACA',
-                          color: '#991B1B',
+                          background: 'rgba(239, 68, 68, 0.14)',
+                          border: '1px solid rgba(248, 113, 113, 0.35)',
+                          color: '#FCA5A5',
                           fontSize: '0.86rem',
                           fontWeight: 600,
                         }}
@@ -642,7 +643,7 @@ export default function App() {
                           style={{
                             display: 'inline-block',
                             marginTop: '0.45rem',
-                            color: 'var(--ags-navy)',
+                            color: '#FFFFFF',
                             textDecoration: 'underline',
                           }}
                         >

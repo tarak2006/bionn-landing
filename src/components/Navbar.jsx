@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="nav-inner">
         <a className="brand-link" href="#home" onClick={() => setMobileOpen(false)}>
-          <img src={BIONN_ASSETS.logoDark} alt="Bionn Logo" />
+          <img src={BIONN_ASSETS.logoWhite} alt="Bionn Logo" />
           <span className="brand-divider" aria-hidden="true" />
           <span>
             <span className="brand-sub">Deepmouli Innovations</span>

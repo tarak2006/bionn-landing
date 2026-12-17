@@ -224,7 +224,7 @@ export default function App() {
                     href={BIONN_CONTACT.caareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: 'var(--bionn-mint)', fontWeight: 700 }}
+                    style={{ color: 'var(--bionn-accent)', fontWeight: 700 }}
                   >
                     Caare Healthtech
                   </a>
@@ -235,7 +235,7 @@ export default function App() {
                   {ABOUT_HERITAGE.map((item) => (
                     <div className="callout-box" key={item.title}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-                        <CheckCircle2 size={18} color="#00F19F" style={{ flexShrink: 0 }} />
+                        <CheckCircle2 size={18} color="#67B8FF" style={{ flexShrink: 0 }} />
                         <strong style={{ color: 'var(--text-primary)', fontSize: '1rem' }}>
                           {item.title}
                         </strong>
@@ -302,7 +302,7 @@ export default function App() {
                         <li key={bullet}>
                           <CheckCircle2
                             size={16}
-                            color={panel.accentClass ? '#67B8FF' : '#00F19F'}
+                            color={panel.accentClass ? '#93C5FD' : '#67B8FF'}
                             style={{ flexShrink: 0, marginTop: '3px' }}
                           />
                           <span>{bullet}</span>
@@ -613,9 +613,9 @@ export default function App() {
                           marginTop: '1rem',
                           padding: '0.85rem 1rem',
                           borderRadius: '8px',
-                          background: 'var(--bionn-mint-soft)',
-                          border: '1px solid var(--border-mint)',
-                          color: '#00F19F',
+                          background: 'var(--bionn-accent-soft)',
+                          border: '1px solid var(--border-accent)',
+                          color: '#FFFFFF',
                           fontSize: '0.86rem',
                           fontWeight: 600,
                         }}

@@ -6,7 +6,8 @@ const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Features', href: '#features' },
-  { label: 'Support', href: '#support' },
+  { label: 'Team', href: '#team' },
+  { label: 'Stage', href: '#credentials' },
   { label: 'Caare', href: BIONN_CONTACT.caareUrl, external: true },
   { label: 'Contacts', href: '#contacts' },
 ];

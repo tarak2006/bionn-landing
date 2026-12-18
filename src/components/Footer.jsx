@@ -1,4 +1,4 @@
-import { BIONN_ASSETS, BIONN_CONTACT } from '../data/bionnData';
+import { BIONN_ASSETS, BIONN_CONTACT, DISCLAIMER_TEXT } from '../data/bionnData';
 
 export default function Footer() {
   return (
@@ -11,9 +11,12 @@ export default function Footer() {
               alt="Bionn - Deepmouli Innovations"
               style={{ height: '48px', width: 'auto', marginBottom: '1rem' }}
             />
-            <p style={{ lineHeight: 1.65, color: '#CBD5E1', marginBottom: '1rem' }}>
-              To democratize healthcare by making advanced, contactless health monitoring accessible
-              to everyone, anytime, anywhere.
+            <p style={{ lineHeight: 1.65, color: '#CBD5E1', marginBottom: '0.85rem' }}>
+              Bionn is a low-cost, cuffless wrist-worn wearable for continuous vitals and AI-based
+              HbA1c and cholesterol risk estimation.
+            </p>
+            <p style={{ fontSize: '0.78rem', color: '#94A3B8', lineHeight: 1.5, marginBottom: '0.9rem' }}>
+              {DISCLAIMER_TEXT}
             </p>
             <p style={{ fontSize: '0.8rem', color: '#94A3B8', lineHeight: 1.55 }}>
               <strong style={{ color: '#FFFFFF' }}>{BIONN_CONTACT.company}</strong>
@@ -26,10 +29,11 @@ export default function Footer() {
             <div className="footer-head">Navigation</div>
             <ul className="footer-list">
               <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
+              <li><a href="#about">Founder Background</a></li>
               <li><a href="#features">Features</a></li>
-              <li><a href="#credentials">Recognition</a></li>
-              <li><a href="#support">Support</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#credentials">Stage &amp; Regulatory</a></li>
+              <li><a href="#support">Architecture</a></li>
             </ul>
           </div>
 
@@ -38,7 +42,7 @@ export default function Footer() {
             <ul className="footer-list">
               <li>
                 <a href={BIONN_CONTACT.caareUrl} target="_blank" rel="noopener noreferrer">
-                  Caare ↗
+                  Caare Healthtech ↗
                 </a>
               </li>
               <li>
@@ -81,9 +85,9 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <div>© 2026 {BIONN_CONTACT.company} (Bionn). All rights reserved.</div>
+          <div>© 2026 {BIONN_CONTACT.company} (Bionn). Incorporated 28 Jan 2025.</div>
           <div>
-            <span>Medivalley, AMTZ Campus, Visakhapatnam, India</span>
+            <span>{DISCLAIMER_TEXT}</span>
           </div>
         </div>
       </div>

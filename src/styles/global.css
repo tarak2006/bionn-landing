@@ -277,15 +277,79 @@ section[id], div[id] { scroll-margin-top: 82px; }
 .dark-pillar-text { font-size: 0.92rem; color: var(--text-body); line-height: 1.6; }
 
 .stats-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
-.stat-num { font-family: var(--font-mono); font-size: 2.15rem; font-weight: 700; color: var(--bionn-accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-num { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; color: var(--bionn-accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat-lbl { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-body); margin-top: 0.4rem; }
 
-/* Feature Highlight Callout */
+/* Feature Highlight Callout & Regulatory Disclaimer */
 .callout-box {
   padding: 1.15rem 1.3rem; background: var(--bg-card);
   border: 1px solid var(--border-subtle); border-left: 4px solid var(--bionn-accent);
   border-radius: var(--radius-sm);
 }
+
+.clinical-disclaimer {
+  margin-top: 1.75rem; padding: 0.95rem 1.25rem; border-radius: var(--radius-sm);
+  background: rgba(103, 184, 255, 0.08); border: 1px solid rgba(103, 184, 255, 0.25);
+  border-left: 4px solid var(--bionn-accent);
+  font-size: 0.86rem; color: var(--text-body); line-height: 1.55;
+}
+.clinical-disclaimer strong { color: var(--text-primary); }
+
+.diagram-caption {
+  font-size: 0.78rem; color: var(--text-muted); text-align: center;
+  line-height: 1.45; padding: 0.25rem 0.5rem 0;
+}
+
+/* Honest Stage & Grants Grid */
+.stage-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+  margin-top: 2rem;
+}
+.stage-item {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 1.1rem 1.25rem;
+}
+.stage-item-label {
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--bionn-accent); margin-bottom: 0.3rem; display: block;
+}
+.stage-item-value {
+  font-size: 0.95rem; font-weight: 700; color: var(--text-primary); line-height: 1.45;
+}
+
+/* Team Cards (Matching Caare Square Cards in Dark Theme) */
+.team-card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  overflow: hidden; text-align: center; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.team-card:hover { transform: translateY(-4px); border-color: var(--bionn-accent); }
+.team-avatar-square {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top;
+  display: block; background: #0D1422; border-bottom: 1px solid var(--border-light);
+}
+.team-avatar-placeholder {
+  width: 100%; aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 35%, rgba(103, 184, 255, 0.18), #0B1220 72%);
+  border-bottom: 1px solid var(--border-light);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+  color: var(--bionn-accent);
+}
+.team-avatar-placeholder span {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-body);
+}
+.team-card-body {
+  padding: 1.2rem 1.05rem 1.3rem; display: flex; flex-direction: column; align-items: center; flex: 1;
+}
+.team-role {
+  display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.07em; padding: 0.24rem 0.6rem; border-radius: 4px;
+  background: var(--bionn-accent-soft); color: var(--bionn-accent); margin-bottom: 0.5rem;
+}
+.team-name { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.4rem; }
+.team-bio { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
 
 /* ==========================================================================
    Contact Cards Band & Dark Inquiry Form
@@ -360,6 +424,6 @@ section[id], div[id] { scroll-margin-top: 82px; }
 @media (max-width: 860px) {
   .nav-links, .nav-cta-group { display: none; }
   .mobile-toggle { display: inline-flex; }
-  .grid-2, .grid-4, .contact-info-grid-4, .footer-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-4, .stage-grid, .contact-info-grid-4, .footer-grid { grid-template-columns: 1fr; }
   .hero-floating-kpi { grid-template-columns: 1fr; }
 }

@@ -9,27 +9,31 @@ import {
   Mail,
   MapPin,
   PhoneCall,
-  ShieldCheck,
-  WifiOff,
+  Radio,
+  ShieldAlert,
+  Users,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import {
-  ABOUT_HERITAGE,
   BIONN_ASSETS,
   BIONN_CONTACT,
   CREDENTIALS,
+  DISCLAIMER_TEXT,
   FEATURE_PANELS,
+  FOUNDER_HERITAGE,
   HERO_KPIS,
+  STAGE_FACTS,
   SUPPORT_PILLARS,
   SUPPORT_STATS,
+  TEAM_MEMBERS,
   TRUST_PILLS,
 } from './data/bionnData';
 
 const PILLAR_ICONS = {
   proactive: Activity,
-  accessible: WifiOff,
-  privacy: ShieldCheck,
+  accessible: Cpu,
+  privacy: Radio,
 };
 
 export default function App() {
@@ -58,7 +62,6 @@ export default function App() {
     e.preventDefault();
     if (formStatus.state === 'submitting') return;
 
-    // Honeypot check to block automated bot submissions
     if (formState.companyTrap) {
       setFormStatus({ state: 'sent', message: 'Thank you. Your inquiry has been received.' });
       return;
@@ -105,7 +108,7 @@ export default function App() {
           state: 'error',
           message:
             data.message ||
-            `Could not deliver automatically right now. Please use the email button below to send directly to ${BIONN_CONTACT.email}.`,
+            `Could not deliver automatically right now. Please use the email link below to send directly to ${BIONN_CONTACT.email}.`,
         });
         return;
       }
@@ -127,29 +130,29 @@ export default function App() {
     <>
       <Navbar />
       <main>
-        {/* 1. HERO (CAARE THEME) */}
+        {/* 1. HERO */}
         <section className="ags-hero" id="home">
           <div className="container">
             <div className="ags-hero-grid">
               <div>
                 <div className="eyebrow-chip">
                   <Cpu size={15} />
-                  <span>Deepmouli Innovations • bionn.online</span>
+                  <span>Deepmouli Innovations · TRL 5 · MVP Built</span>
                 </div>
                 <h1 className="hero-h1">
-                  Our Mission: <span>Contactless</span> Health Monitoring for Everyone.
+                  <span>Cuffless Wrist-Worn</span> Health Monitoring for Everyone.
                 </h1>
                 <p className="hero-lead">
-                  To democratize healthcare by making advanced, contactless health monitoring
-                  accessible to everyone, anytime, anywhere.
+                  Bionn is a low-cost, cuffless wrist-worn wearable for continuous vitals and
+                  AI-based HbA1c and cholesterol risk estimation.
                 </p>
                 <div className="btn-row">
                   <a className="btn-primary-ags" href="#contacts">
-                    <span>Just Do It!</span>
+                    <span>Contact Us</span>
                     <ArrowRight size={17} />
                   </a>
                   <a className="btn-navy-ags" href="#features">
-                    <span>Explore Features</span>
+                    <span>View Technical Specs</span>
                     <ArrowRight size={17} />
                   </a>
                   <a
@@ -158,9 +161,12 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span>Caare</span>
+                    <span>Caare Healthtech</span>
                     <ArrowUpRight size={16} />
                   </a>
+                </div>
+                <div className="clinical-disclaimer" style={{ marginTop: '1.5rem' }}>
+                  <strong>R&amp;D Notice:</strong> {DISCLAIMER_TEXT}
                 </div>
               </div>
 
@@ -168,9 +174,13 @@ export default function App() {
                 <div className="hero-photo-frame hero-photo-fit">
                   <img
                     src={BIONN_ASSETS.heroGraphic}
-                    alt="Bionn Multi-Sensor Fusion Wearable, Edge AI Processing and Biomarker Prediction"
+                    alt="Bionn conceptual wearable, edge processing, and biomarker research workflow"
                   />
                 </div>
+                <p className="diagram-caption">
+                  Conceptual workflow. MVP captures PPG, temperature, and motion; ECG, clinician/cloud
+                  dashboard, and BP/HbA1c/cholesterol models are planned or not yet validated.
+                </p>
                 <div className="hero-floating-kpi">
                   {HERO_KPIS.map((kpi) => (
                     <div className="kpi-cell" key={kpi.value}>
@@ -188,7 +198,7 @@ export default function App() {
         <div className="trust-strip">
           <div className="container">
             <div className="trust-strip-inner">
-              <span className="trust-label">Regulatory, IP &amp; Ecosystem Backing</span>
+              <span className="trust-label">Current Stage &amp; Regulatory Status</span>
               <div className="trust-badges">
                 {TRUST_PILLS.map((pill) => (
                   <a className="trust-pill" href="#credentials" key={pill}>
@@ -201,25 +211,26 @@ export default function App() {
           </div>
         </div>
 
-        {/* 3. ABOUT */}
+        {/* 3. FOUNDER BACKGROUND (CAARE HEALTHTECH) */}
         <section className="sec" id="about">
           <div className="container">
             <div className="sub-hero-grid">
               <div className="hero-photo-frame">
                 <img
                   src={BIONN_ASSETS.aboutPhoto}
-                  alt="Clinician conducting assisted teleconsultation with patient"
+                  alt="Clinical team work from founding background at Caare Healthtech"
                   style={{ maxHeight: '470px' }}
                 />
               </div>
 
               <div>
-                <span className="sec-kicker">About</span>
+                <span className="sec-kicker">Founder Background (Caare Healthtech)</span>
                 <h2 className="sec-title">
-                  Deepmouli Innovations: Pioneering the Future of AI-Driven Health Monitoring
+                  Deepmouli Innovations: Built on Caare Healthtech Experience
                 </h2>
                 <p className="sec-desc" style={{ marginBottom: '1.5rem' }}>
-                  Our founding team brings proven expertise from{' '}
+                  Before incorporating Deepmouli Innovations (28 Jan 2025) to build the Bionn
+                  wrist-worn wearable, our founding team pioneered digital health systems at{' '}
                   <a
                     href={BIONN_CONTACT.caareUrl}
                     target="_blank"
@@ -228,11 +239,11 @@ export default function App() {
                   >
                     Caare Healthtech
                   </a>
-                  , where we pioneered:
+                  . Prior Caare Healthtech achievements include:
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.65rem' }}>
-                  {ABOUT_HERITAGE.map((item) => (
+                  {FOUNDER_HERITAGE.map((item) => (
                     <div className="callout-box" key={item.title}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
                         <CheckCircle2 size={18} color="#67B8FF" style={{ flexShrink: 0 }} />
@@ -249,7 +260,7 @@ export default function App() {
 
                 <div className="btn-row">
                   <a className="btn-primary-ags" href="#features">
-                    <span>Explore Features</span>
+                    <span>Explore Bionn Specs</span>
                     <ArrowRight size={16} />
                   </a>
                   <a
@@ -258,7 +269,7 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span>Caare Healthtech</span>
+                    <span>Visit Caare Healthtech</span>
                     <ArrowUpRight size={15} />
                   </a>
                 </div>
@@ -267,17 +278,16 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. FEATURES */}
+        {/* 4. FEATURES & TECHNICAL STATUS */}
         <section className="sec bg-gray" id="features">
           <div className="container">
             <div className="sec-header">
-              <span className="sec-kicker">Features</span>
-              <h2 className="sec-title">Bridging Clinical Accuracy and Everyday Accessibility</h2>
+              <span className="sec-kicker">Product &amp; Research Roadmap</span>
+              <h2 className="sec-title">Wrist-Worn Hardware &amp; AI Research Targets</h2>
               <p className="sec-desc">
-                Bionn combines multi-sensor fusion (ECG, BP, SpO₂, temperature) with AI-driven
-                biomarker prediction (HbA1c, cholesterol) in a single, affordable wearable,
-                delivering continuous, non-invasive, medical-grade monitoring at a fraction of the
-                cost.
+                MVP: PPG, temperature, motion. ECG planned. On-device DSP (ESP32 now; nRF52840
+                target) with quantised TFLite Micro. Research-stage accuracy targets; clinical
+                validation planned 2027.
               </p>
             </div>
 
@@ -324,16 +334,58 @@ export default function App() {
                     }}
                   >
                     <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                      Provisional Patent, MD-13 License &amp; NDA with Analog Devices
+                      {DISCLAIMER_TEXT}
                     </span>
                     <a
                       className={panel.accentClass ? 'btn-navy-ags' : 'btn-primary-ags'}
                       style={{ padding: '0.55rem 1.25rem', fontSize: '0.86rem' }}
                       href="#contacts"
                     >
-                      <span>Contact Us</span>
+                      <span>Contact Team</span>
                       <ArrowRight size={15} />
                     </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="clinical-disclaimer">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.25rem' }}>
+                <ShieldAlert size={17} color="#67B8FF" />
+                <strong>Regulatory &amp; Validation Disclaimer</strong>
+              </div>
+              {DISCLAIMER_TEXT} Research targets: BP, HbA1c, cholesterol. Not validated.
+            </div>
+          </div>
+        </section>
+
+        {/* 5. TEAM SECTION */}
+        <section className="sec" id="team">
+          <div className="container">
+            <div className="sec-header">
+              <span className="sec-kicker">Team</span>
+              <h2 className="sec-title">Founders &amp; Engineering Team</h2>
+              <p className="sec-desc">
+                Led by the Deepmouli Innovations founding team alongside embedded firmware, DSP, and
+                mobile engineering specialists.
+              </p>
+            </div>
+
+            <div className="grid-4">
+              {TEAM_MEMBERS.map((member) => (
+                <div className="team-card" key={member.name}>
+                  {member.photo ? (
+                    <img className="team-avatar-square" src={member.photo} alt={member.name} />
+                  ) : (
+                    <div className="team-avatar-placeholder" aria-hidden="true">
+                      <Users size={42} />
+                      <span>ESP32 · nRF52840 · BLE</span>
+                    </div>
+                  )}
+                  <div className="team-card-body">
+                    <span className="team-role">{member.role}</span>
+                    <h3 className="team-name">{member.name}</h3>
+                    <p className="team-bio">{member.bio}</p>
                   </div>
                 </div>
               ))}
@@ -341,19 +393,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. REGULATORY, IP & PARTNERS */}
-        <section className="sec" id="credentials">
+        {/* 6. STAGE, GRANTS, IP & REGULATORY STATUS */}
+        <section className="sec bg-gray" id="credentials">
           <div className="container">
             <div className="sec-header">
-              <span className="sec-kicker">Recognition &amp; Backing</span>
-              <h2 className="sec-title">Backed by Patent, MD-13 License &amp; Analog Devices NDA</h2>
+              <span className="sec-kicker">Stage, Grants &amp; Regulatory Status</span>
+              <h2 className="sec-title">
+                Pre-Revenue · TRL 5 · DPIIT-Recognised · CDSCO Test Licence
+              </h2>
               <p className="sec-desc">
-                Backed by MeitY, a provisional patent, CDSCO MD-13 license, and NDA with Analog
-                Devices.
+                Provisional patent filed; complete specification Sep 2026. CDSCO test licence
+                obtained; Class B filing after validation.
               </p>
             </div>
 
-            <div className="grid-4">
+            <div className="grid-3">
               {CREDENTIALS.map((cred) => (
                 <div className="media-card" key={cred.name}>
                   <img
@@ -376,19 +430,27 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            <div className="stage-grid">
+              {STAGE_FACTS.map((fact) => (
+                <div className="stage-item" key={fact.label}>
+                  <span className="stage-item-label">{fact.label}</span>
+                  <div className="stage-item-value">{fact.value}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* 6. SUPPORT (DARK NAVY BAND MATCHING CAARE) */}
+        {/* 7. ARCHITECTURE & DEVELOPMENT MILESTONES */}
         <section className="sec bg-dark" id="support">
           <div className="container">
             <div className="sec-header">
-              <span className="sec-kicker" style={{ color: '#67B8FF' }}>
-                Support
-              </span>
-              <h2 className="sec-title">Proactive Care, Accessible &amp; Privacy-First</h2>
+              <span className="sec-kicker">Architecture &amp; Readiness</span>
+              <h2 className="sec-title">On-Device DSP, BLE Sync &amp; 2027 Validation Plan</h2>
               <p className="sec-desc">
-                Enabling preventive healthcare at scale across urban and rural communities.
+                On-device DSP (ESP32 now; nRF52840 target) with quantised TFLite Micro. Clinical
+                validation planned 2027 prior to Class B filing.
               </p>
             </div>
 
@@ -421,7 +483,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. CONTACTS (MATCHING CAARE) */}
+        {/* 8. CONTACTS */}
         <section id="contacts">
           <div className="contact-cards-band">
             <div className="container">
@@ -429,9 +491,8 @@ export default function App() {
                 <span className="sec-kicker">Contacts</span>
                 <h2 className="sec-title">Get in Touch with Deepmouli Innovations</h2>
                 <p className="sec-desc">
-                  You will find the latest information about us on this page. Our company is
-                  constantly evolving and growing. We provide a wide range of services. Our mission
-                  is to provide the best solution that helps everyone.
+                  Connect with our team regarding clinical validation collaborations, research
+                  partnerships, or institutional inquiries.
                 </p>
               </div>
 
@@ -443,7 +504,7 @@ export default function App() {
                     </span>
                     <div>
                       <h3 className="contact-card-title">Address</h3>
-                      <div className="contact-card-sub">Visit us at :</div>
+                      <div className="contact-card-sub">Office location</div>
                     </div>
                   </div>
                   <p className="contact-card-val">{BIONN_CONTACT.address}</p>
@@ -456,7 +517,7 @@ export default function App() {
                     </span>
                     <div>
                       <h3 className="contact-card-title">Phone</h3>
-                      <div className="contact-card-sub">Call us on :</div>
+                      <div className="contact-card-sub">Call us</div>
                     </div>
                   </div>
                   <p className="contact-card-val">
@@ -471,7 +532,7 @@ export default function App() {
                     </span>
                     <div>
                       <h3 className="contact-card-title">Email</h3>
-                      <div className="contact-card-sub">Mail address :</div>
+                      <div className="contact-card-sub">Direct mail</div>
                     </div>
                   </div>
                   <p className="contact-card-val">
@@ -485,13 +546,13 @@ export default function App() {
                       <Globe size={20} strokeWidth={1.6} />
                     </span>
                     <div>
-                      <h3 className="contact-card-title">Caare</h3>
-                      <div className="contact-card-sub">Founding team :</div>
+                      <h3 className="contact-card-title">Founder Background</h3>
+                      <div className="contact-card-sub">Caare Healthtech</div>
                     </div>
                   </div>
                   <p className="contact-card-val">
                     <a href={BIONN_CONTACT.caareUrl} target="_blank" rel="noopener noreferrer">
-                      caare.in ↗
+                      Caare Healthtech (caare.in) ↗
                     </a>
                   </p>
                 </div>
@@ -503,11 +564,11 @@ export default function App() {
             <div className="container">
               <div className="grid-2" style={{ alignItems: 'center', gap: '2.75rem' }}>
                 <div>
-                  <span className="sec-kicker">Contacts</span>
+                  <span className="sec-kicker">Direct Inquiry</span>
                   <h2 className="sec-title">Contact Us</h2>
                   <p className="sec-desc" style={{ marginBottom: '1.5rem' }}>
-                    If you want to contact us, please fill the contact form on this page or reach
-                    us directly via phone or email.
+                    Fill out the contact form on this page or reach Deepmouli Innovations directly
+                    at {BIONN_CONTACT.phone} or {BIONN_CONTACT.email}.
                   </p>
                   <div className="callout-box" style={{ marginBottom: '1.5rem' }}>
                     <strong style={{ display: 'block', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>

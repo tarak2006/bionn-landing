@@ -11,7 +11,6 @@ import {
   PhoneCall,
   Radio,
   ShieldAlert,
-  Users,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -366,22 +365,14 @@ export default function App() {
               <span className="sec-kicker">Team</span>
               <h2 className="sec-title">Founders &amp; Engineering Team</h2>
               <p className="sec-desc">
-                Led by the Deepmouli Innovations founding team alongside embedded firmware, DSP, and
-                mobile engineering specialists.
+                Led by the Deepmouli Innovations founding team.
               </p>
             </div>
 
-            <div className="grid-4">
+            <div className="grid-3">
               {TEAM_MEMBERS.map((member) => (
                 <div className="team-card" key={member.name}>
-                  {member.photo ? (
-                    <img className="team-avatar-square" src={member.photo} alt={member.name} />
-                  ) : (
-                    <div className="team-avatar-placeholder" aria-hidden="true">
-                      <Users size={42} />
-                      <span>ESP32 · nRF52840 · BLE</span>
-                    </div>
-                  )}
+                  <img className="team-avatar-square" src={member.photo} alt={member.name} />
                   <div className="team-card-body">
                     <span className="team-role">{member.role}</span>
                     <h3 className="team-name">{member.name}</h3>

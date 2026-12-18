@@ -132,12 +132,6 @@ export const TEAM_MEMBERS = [
     photo: BIONN_ASSETS.harshithPhoto,
     bio: 'Architects multi-sensor signal processing pipelines, biomarker research models, and quantised TFLite Micro edge AI.',
   },
-  {
-    name: 'Engineering Team',
-    role: 'Embedded, DSP & BLE App',
-    photo: null,
-    bio: 'Builds wrist-worn PPG/temperature/motion hardware, ESP32/nRF52840 firmware, on-device DSP, and BLE mobile synchronization.',
-  },
 ];
 
 export const SUPPORT_PILLARS = [

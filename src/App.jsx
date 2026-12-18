@@ -326,15 +326,10 @@ export default function App() {
                       paddingTop: '1rem',
                       borderTop: '1px solid var(--border-light)',
                       display: 'flex',
-                      justifyContent: 'space-between',
+                      justifyContent: 'flex-start',
                       alignItems: 'center',
-                      gap: '1rem',
-                      flexWrap: 'wrap',
                     }}
                   >
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                      {DISCLAIMER_TEXT}
-                    </span>
                     <a
                       className={panel.accentClass ? 'btn-navy-ags' : 'btn-primary-ags'}
                       style={{ padding: '0.55rem 1.25rem', fontSize: '0.86rem' }}
